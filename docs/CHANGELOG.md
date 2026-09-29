@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.1 - 2026-09-29
+
+- Accueil :
+  - marquage visuel des chapitres déjà travaillés et mise à jour de leur progression.
+- Chapitre 3 — Fonctions polynomiales :
+  - nouvelle vidéo présentant une fonction comme boîte noire, expression algébrique et représentation graphique.
+  - mise en relation des tableaux de valeurs avec les points du graphe.
+- Chapitre 4 — Opérations sur les fonctions et bijectivité :
+  - ajout d’un ensemble complet d’animations JavaScript et de six vidéos Manim.
+  - visualisation géométrique de la somme de fonctions, y compris lorsqu’une valeur négative retranche une hauteur.
+  - explicitation des fonctions utilisées dans la composition et de l’ordre de composition.
+  - présentation des domaines de définition, de la fonction réciproque et de la bijectivité.
+  - restriction de la fonction carré sans déplacement de la courbe, puis construction de la fonction racine carrée par échange des entrées et sorties.
+- Version :
+  - passage du site en `v0.2.1`.
+
 ## v0.2.0 - 2026-09-11
 
 - Accueil :

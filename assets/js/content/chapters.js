@@ -34,8 +34,9 @@ export const chapters = [
     order: 4,
     title: 'Opérations sur les fonctions et fonctions bijectives',
     description: 'Composer, transformer et inverser des fonctions quand cela est possible.',
-    status: 'À préparer',
     path: '/Trigonometry/chapitres/operations-fonctions-bijectives/index.html',
+    jsCount: 5,
+    manimCount: 6,
     notionIds: [],
   },
   {

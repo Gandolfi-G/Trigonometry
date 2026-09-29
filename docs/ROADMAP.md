@@ -6,7 +6,13 @@
 - Finaliser les premiers chapitres travaillés : calcul littéral, équations / inéquations et trigonométrie.
 - Ajouter des vidéos Manim et animations JavaScript cohérentes pour les chapitres avancés.
 
-## v0.2.1 (prochaine étape)
+## v0.2.1 (publiée)
+
+- Enrichir le chapitre sur les fonctions polynomiales avec les trois représentations d’une fonction.
+- Créer les animations JavaScript et vidéos Manim du chapitre sur les opérations, la composition et la bijectivité.
+- Construire visuellement la fonction racine carrée comme réciproque de la fonction carré restreinte.
+
+## v0.2.2 (prochaine étape)
 
 - Améliorer l’accessibilité clavier des contrôles d’animation.
 - Ajouter des tests unitaires pour `query-params.js`.

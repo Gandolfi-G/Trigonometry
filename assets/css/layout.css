@@ -1917,3 +1917,217 @@
     font-size: 0.82rem;
   }
 }
+
+/* Chapitre 4: opérations, composition et bijections */
+.function-labs-grid {
+  align-items: start;
+}
+
+.function-definition-row,
+.function-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.function-chip {
+  padding: 0.32rem 0.58rem;
+  border-left: 4px solid currentColor;
+  background: #f7f9f7;
+  font-weight: 800;
+}
+
+.function-chip-blue,
+.text-blue {
+  color: #176b87;
+}
+
+.function-chip-orange,
+.text-orange {
+  color: #d96c3f;
+}
+
+.text-green {
+  color: #2f855a;
+}
+
+.function-readout {
+  display: grid;
+  gap: 0.22rem;
+  min-height: 4.15rem;
+  align-content: center;
+}
+
+.function-readout strong {
+  font-size: 1.02rem;
+}
+
+.function-readout span,
+.function-readout small {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.function-readout .text-blue,
+.function-readout .text-orange,
+.function-readout .text-green {
+  font-weight: 850;
+}
+
+.function-readout .text-blue {
+  color: #176b87;
+}
+
+.function-readout .text-orange {
+  color: #d96c3f;
+}
+
+.function-readout .text-green {
+  color: #2f855a;
+}
+
+.function-formula-line {
+  line-height: 1.55;
+}
+
+.height-step {
+  display: block;
+  line-height: 1.35;
+}
+
+.function-legend {
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 750;
+}
+
+.function-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 1.8rem;
+  height: 0;
+  border-top: 3px solid;
+}
+
+.legend-blue {
+  border-color: #176b87;
+}
+
+.legend-orange {
+  border-color: #d96c3f;
+}
+
+.legend-green {
+  border-color: #2f855a;
+}
+
+.legend-dashed {
+  border-color: #54606e;
+  border-top-style: dashed;
+}
+
+.function-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.35rem;
+  min-height: 4.4rem;
+}
+
+.pipeline-stage {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.18rem;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-top: 4px solid #54606e;
+  border-radius: 6px;
+  background: #f8faf8;
+  padding: 0.5rem 0.35rem;
+  text-align: center;
+}
+
+.pipeline-stage span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.pipeline-stage strong {
+  font-size: 1.06rem;
+}
+
+.pipeline-blue {
+  border-top-color: #176b87;
+}
+
+.pipeline-orange {
+  border-top-color: #d96c3f;
+}
+
+.pipeline-input {
+  border-top-color: #2f855a;
+}
+
+.pipeline-arrow {
+  align-self: center;
+  color: #65717f;
+  font-size: 1.35rem;
+  font-weight: 850;
+}
+
+.bijection-status {
+  display: grid;
+  gap: 0.22rem;
+  border-left: 5px solid;
+  padding: 0.6rem 0.72rem;
+  background: #f8faf8;
+}
+
+.bijection-status span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.bijection-yes {
+  border-color: #2f855a;
+}
+
+.bijection-yes strong {
+  color: #246c49;
+}
+
+.bijection-no {
+  border-color: #c94747;
+}
+
+.bijection-no strong {
+  color: #a83434;
+}
+
+@media (max-width: 560px) {
+  .function-pipeline {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .function-definition-row {
+    align-items: stretch;
+  }
+
+  .function-chip {
+    flex: 1 1 100%;
+  }
+}

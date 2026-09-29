@@ -12,29 +12,156 @@
     <main class="page-shell">
       <header class="site-header">
         <div class="title-row">
-          <a href="/Trigonometry/index.html" class="site-brand"><strong>Maths Animées</strong><span>Retour aux chapitres</span></a>
-          <span class="version-pill">À préparer</span>
+          <a href="/Trigonometry/index.html" class="site-brand">
+            <strong>Maths Animées</strong>
+            <span>Retour aux chapitres</span>
+          </a>
+          <span class="version-pill" id="site-version"></span>
         </div>
       </header>
+
       <section class="hero platform-hero">
         <div>
           <p class="section-kicker">Chapitre 4</p>
           <h1>Opérations sur les fonctions et fonctions bijectives</h1>
-          <p class="home-lead">Composer, additionner, multiplier et inverser des fonctions en gardant le lien avec leurs graphes.</p>
+          <p class="home-lead">
+            Construire de nouvelles fonctions, comprendre l’ordre d’une composition, reconnaître une bijection et retrouver une fonction réciproque.
+          </p>
+        </div>
+        <div class="hero-actions" aria-label="Accès rapides">
+          <a class="btn btn-primary" href="#animations-js">Animations JS</a>
+          <a class="btn btn-secondary" href="#videos-manim">Vidéos Manim</a>
         </div>
       </section>
-      <section class="platform-section">
+
+      <section class="platform-section" id="animations-js">
         <div class="section-heading">
-          <p class="section-kicker">Feuille de route</p>
-          <h2>À construire dans ce chapitre</h2>
-          <p>Cette page gardera la même structure : manipulations JavaScript pour expérimenter, puis vidéos Manim avec le code source.</p>
+          <p class="section-kicker">Partie 1</p>
+          <h2>Animations interactives JavaScript</h2>
+          <p>À chaque abscisse, suis les images produites par les fonctions et observe comment les nouvelles courbes se construisent.</p>
         </div>
-        <div class="coming-soon-grid">
-          <article class="coming-soon-card"><h3>Animations JS</h3><p>Effet graphique de f + g, f · g, composition et fonction réciproque.</p></article>
-          <article class="coming-soon-card"><h3>Vidéos Manim</h3><p>Construction visuelle d’une composition et test de bijectivité par lecture graphique.</p></article>
-          <article class="coming-soon-card"><h3>Notions clés</h3><ul class="chapter-roadmap"><li>Somme et produit de fonctions</li><li>Composition</li><li>Bijectivité</li><li>Fonction inverse</li></ul></article>
+
+        <div class="algebra-grid function-labs-grid">
+          <article class="algebra-lab function-operation-lab">
+            <h3>Opérer sur deux fonctions</h3>
+            <div class="function-definition-row" aria-label="Fonctions utilisées">
+              <span class="function-chip function-chip-blue">f(x) = 0,25x² - 2</span>
+              <span class="function-chip function-chip-orange">g(x) = 0,75x + 1</span>
+            </div>
+            <div class="control-row">
+              <label>opération
+                <select id="function-operation">
+                  <option value="sum">Somme f + g</option>
+                  <option value="difference">Différence f - g</option>
+                  <option value="product">Produit f · g</option>
+                  <option value="quotient">Quotient f / g</option>
+                </select>
+              </label>
+              <label>x <input id="operation-x" type="range" min="-5" max="5" step="0.25" value="2" /></label>
+            </div>
+            <div class="expression-display function-readout" id="operation-result"></div>
+            <canvas class="graph-canvas" id="operation-canvas" width="640" height="360"></canvas>
+            <div class="function-legend" aria-label="Légende du graphique">
+              <span><i class="legend-line legend-blue"></i>f</span>
+              <span><i class="legend-line legend-orange"></i>g</span>
+              <span><i class="legend-line legend-green"></i>nouvelle fonction</span>
+            </div>
+          </article>
+
+          <article class="algebra-lab composition-lab">
+            <h3>Composer : l’ordre compte</h3>
+            <div class="function-definition-row" aria-label="Fonctions composées">
+              <span class="function-chip function-chip-blue">f(x) = x²</span>
+              <span class="function-chip function-chip-orange">g(x) = x + 2</span>
+            </div>
+            <div class="control-row">
+              <label>composition
+                <select id="composition-order">
+                  <option value="gof">g ∘ f : f agit puis g</option>
+                  <option value="fog">f ∘ g : g agit puis f</option>
+                </select>
+              </label>
+              <label>x <input id="composition-x" type="range" min="-3" max="3" step="0.5" value="2" /></label>
+            </div>
+            <div class="function-pipeline" id="composition-pipeline" aria-label="Chaîne de composition"></div>
+            <div class="expression-display function-readout" id="composition-result"></div>
+            <canvas class="graph-canvas" id="composition-canvas" width="640" height="360"></canvas>
+          </article>
+
+          <article class="algebra-lab">
+            <h3>Transformer une courbe</h3>
+            <div class="control-row">
+              <label>transformation
+                <select id="transform-mode">
+                  <option value="vertical">f(x) + k</option>
+                  <option value="scale">k · f(x)</option>
+                  <option value="horizontal">f(x - k)</option>
+                </select>
+              </label>
+              <label>k <input id="transform-k" type="range" min="-4" max="4" step="0.5" value="2" /></label>
+            </div>
+            <div class="expression-display function-readout" id="transform-result"></div>
+            <canvas class="graph-canvas" id="transform-canvas" width="640" height="360"></canvas>
+            <div class="function-legend">
+              <span><i class="legend-line legend-blue"></i>f(x)</span>
+              <span><i class="legend-line legend-green"></i>fonction transformée</span>
+            </div>
+          </article>
+
+          <article class="algebra-lab bijection-lab">
+            <h3>Tester la bijectivité</h3>
+            <div class="control-row">
+              <label>fonction
+                <select id="bijection-case">
+                  <option value="affine">2x + 1, de ℝ vers ℝ</option>
+                  <option value="square">x², de ℝ vers ℝ</option>
+                  <option value="square-positive">x², de ℝ₊ vers ℝ₊</option>
+                </select>
+              </label>
+              <label>niveau y <input id="bijection-y" type="range" min="-2" max="7" step="0.5" value="4" /></label>
+            </div>
+            <div class="bijection-status" id="bijection-status" aria-live="polite"></div>
+            <canvas class="graph-canvas" id="bijection-canvas" width="640" height="360"></canvas>
+            <p class="chapter-meta">Une bijection associe à chaque valeur d’arrivée exactement un antécédent.</p>
+          </article>
+
+          <article class="algebra-lab inverse-lab">
+            <h3>Fonction réciproque</h3>
+            <div class="control-row">
+              <label>exemple
+                <select id="inverse-case">
+                  <option value="affine">f(x) = 2x + 1</option>
+                  <option value="square">f(x) = x² sur ℝ₊</option>
+                </select>
+              </label>
+              <label>x <input id="inverse-x" type="range" min="0" max="3" step="0.25" value="1.5" /></label>
+            </div>
+            <div class="expression-display function-readout" id="inverse-result"></div>
+            <canvas class="graph-canvas" id="inverse-canvas" width="640" height="360"></canvas>
+            <div class="function-legend">
+              <span><i class="legend-line legend-blue"></i>f</span>
+              <span><i class="legend-line legend-orange"></i>f⁻¹</span>
+              <span><i class="legend-line legend-dashed"></i>y = x</span>
+            </div>
+          </article>
         </div>
       </section>
+
+      <section class="platform-section" id="videos-manim">
+        <div class="section-heading">
+          <p class="section-kicker">Partie 2</p>
+          <h2>Vidéos Manim et code source</h2>
+          <p>Les vidéos suivent le cours : quatre opérations, construction graphique, composition, domaines, bijectivité et fonction réciproque.</p>
+        </div>
+        <div class="manim-grid" id="manim-list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p><a href="/Trigonometry/index.html">Retour au sommaire</a></p>
+        <p>Dernière publication : <span id="release-date"></span></p>
+      </footer>
     </main>
+
+    <script type="module" src="/Trigonometry/assets/js/chapter-operations-fonctions-bijectives.js"></script>
   </body>
 </html>

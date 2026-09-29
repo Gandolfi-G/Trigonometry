@@ -3,7 +3,7 @@ export const fonctionsPolynomialesVideos = [
     id: 'fonction-representations',
     order: 1,
     title: 'Qu’est-ce qu’une fonction ?',
-    description: 'Relier une règle algébrique, un tableau de valeurs et une courbe représentative.',
+    description: 'Voir une fonction comme une boîte noire, une formule algébrique, puis un tableau relié à une courbe.',
     videoPath: '/Trigonometry/assets/videos/manim/fonctions-polynomiales/fonction_representations.mp4',
     sourcePath: '/Trigonometry/manim/fonctions_polynomiales/fonction_representations.py',
   },

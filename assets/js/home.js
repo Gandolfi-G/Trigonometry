@@ -4,7 +4,7 @@ import { VERSION_LABEL, RELEASE_DATE } from './core/version.js';
 const versionNode = document.getElementById('site-version');
 const releaseNode = document.getElementById('release-date');
 const chapterListNode = document.getElementById('chapter-list');
-const workedChapterIds = new Set(['calcul-litteral', 'equations-inequations', 'trigonometrie']);
+const workedChapterIds = new Set(['calcul-litteral', 'equations-inequations', 'operations-fonctions-bijectives', 'trigonometrie']);
 
 if (versionNode) {
   versionNode.textContent = VERSION_LABEL;
