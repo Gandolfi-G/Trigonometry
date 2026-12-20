@@ -1,5 +1,8 @@
+import { renderManimCards } from './core/manim-cards.js';
 import { equationsInequationsVideos } from './content/equations-inequations-videos.js';
 import { VERSION_LABEL, RELEASE_DATE } from './core/version.js';
+import { showCustomExercise } from './exercice-personnalise.js';
+import { hasIntervalPoints, formatInterval, formatIntervalCollection, intervalIntersection, intervalUnion, intervalDifference } from './core/intervals.js';
 
 const versionNode = document.getElementById('site-version');
 const releaseNode = document.getElementById('release-date');
@@ -766,89 +769,6 @@ function intervalById(id) {
   return { ...interval };
 }
 
-function hasIntervalPoints(interval) {
-  if (!interval || interval.empty) return false;
-  if (interval.start < interval.end) return true;
-  return interval.start === interval.end && interval.includeStart && interval.includeEnd;
-}
-
-function containsIntervalPoint(interval, point) {
-  if (!hasIntervalPoints(interval)) return false;
-  const afterStart = point > interval.start || (point === interval.start && interval.includeStart);
-  const beforeEnd = point < interval.end || (point === interval.end && interval.includeEnd);
-  return afterStart && beforeEnd;
-}
-
-function cleanInterval(interval) {
-  return hasIntervalPoints(interval) ? interval : { empty: true };
-}
-
-function intervalIntersection(first, second) {
-  const start = Math.max(first.start, second.start);
-  const end = Math.min(first.end, second.end);
-
-  return cleanInterval({
-    start,
-    end,
-    includeStart: (start !== first.start || first.includeStart) && (start !== second.start || second.includeStart),
-    includeEnd: (end !== first.end || first.includeEnd) && (end !== second.end || second.includeEnd),
-  });
-}
-
-function sortedIntervals(first, second) {
-  if (first.start !== second.start) return first.start < second.start ? [first, second] : [second, first];
-  if (first.includeStart !== second.includeStart) return first.includeStart ? [first, second] : [second, first];
-  return first.end <= second.end ? [first, second] : [second, first];
-}
-
-function intervalUnion(first, second) {
-  const [left, right] = sortedIntervals(first, second);
-  const separated = left.end < right.start || (left.end === right.start && !left.includeEnd && !right.includeStart);
-  if (separated) return [left, right];
-
-  const endFromLeft = left.end > right.end || (left.end === right.end && left.includeEnd);
-  return [
-    {
-      start: left.start,
-      end: endFromLeft ? left.end : right.end,
-      includeStart: left.includeStart,
-      includeEnd: endFromLeft ? left.includeEnd : right.includeEnd,
-    },
-  ];
-}
-
-function intervalDifference(first, second) {
-  const intersection = intervalIntersection(first, second);
-  if (!hasIntervalPoints(intersection)) return [first];
-
-  const pieces = [
-    cleanInterval({
-      start: first.start,
-      end: intersection.start,
-      includeStart: first.includeStart,
-      includeEnd: containsIntervalPoint(first, intersection.start) && !intersection.includeStart,
-    }),
-    cleanInterval({
-      start: intersection.end,
-      end: first.end,
-      includeStart: containsIntervalPoint(first, intersection.end) && !intersection.includeEnd,
-      includeEnd: first.includeEnd,
-    }),
-  ];
-
-  return pieces.filter(hasIntervalPoints);
-}
-
-function formatInterval(interval) {
-  if (!hasIntervalPoints(interval)) return '∅';
-  if (interval.start === interval.end) return `{${formatNumber(interval.start)}}`;
-  return `${interval.includeStart ? '[' : ']'}${formatNumber(interval.start)} ; ${formatNumber(interval.end)}${interval.includeEnd ? ']' : '['}`;
-}
-
-function formatIntervalCollection(intervals) {
-  const visibleIntervals = intervals.filter(hasIntervalPoints);
-  return visibleIntervals.length ? visibleIntervals.map(formatInterval).join(' ∪ ') : '∅';
-}
 
 function intervalModeLabel(mode) {
   const labels = {
@@ -982,39 +902,11 @@ function setupIntervalControls() {
 ['quad-a', 'quad-b', 'quad-c'].forEach((id) => document.getElementById(id)?.addEventListener('input', renderQuadratic));
 document.getElementById('system-case')?.addEventListener('change', drawSystem);
 
-setupEquationSolver();
-renderQuadratic();
-drawSystem();
-setupIntervalControls();
-renderInterval();
-
-if (manimListNode) {
-  equationsInequationsVideos.slice().sort((a, b) => a.order - b.order).forEach((video) => {
-    const card = document.createElement('article');
-    card.className = 'manim-card';
-    const preview = document.createElement('div');
-    preview.className = 'manim-preview';
-    const player = document.createElement('video');
-    player.src = video.videoPath;
-    player.className = 'manim-player';
-    player.controls = true;
-    player.preload = 'metadata';
-    preview.append(player);
-
-    const content = document.createElement('div');
-    content.className = 'manim-card-content';
-    const chapter = document.createElement('p');
-    chapter.className = 'section-kicker';
-    chapter.textContent = 'Équations / Inéquations';
-    const title = document.createElement('h3');
-    title.textContent = video.title;
-    const description = document.createElement('p');
-    description.textContent = video.description;
-    const links = document.createElement('div');
-    links.className = 'card-links';
-    links.innerHTML = `<a class="btn btn-primary" href="${video.videoPath}">Voir la vidéo</a><a class="btn btn-secondary" href="${video.sourcePath}">Code source</a>`;
-    content.append(chapter, title, description, links);
-    card.append(preview, content);
-    manimListNode.append(card);
-  });
+if (!showCustomExercise('equations')) {
+  setupEquationSolver();
+  renderQuadratic();
+  drawSystem();
+  setupIntervalControls();
+  renderInterval();
+  renderManimCards(manimListNode, equationsInequationsVideos);
 }

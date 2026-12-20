@@ -217,6 +217,7 @@ export function mountCercleAnimation(target, options) {
     const slider = createElement('input', {
       attrs: {
         type: 'range',
+        'aria-label': 'Angle du point sur le cercle',
         min: '0',
         max: String(Math.round(TAU * 100)),
         step: '1',

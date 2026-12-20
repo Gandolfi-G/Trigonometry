@@ -1,5 +1,9 @@
+import { renderManimCards } from './core/manim-cards.js';
 import { calculLitteralVideos } from './content/calcul-litteral-videos.js';
 import { VERSION_LABEL, RELEASE_DATE } from './core/version.js';
+import { algebraFromSearch, algebraTypes, compileAlgebra } from './content/calcul-litteral-exemples.js';
+import { exampleLink } from './core/example-editor.js';
+import { createElement } from './core/utils.js';
 
 const versionNode = document.getElementById('site-version');
 const releaseNode = document.getElementById('release-date');
@@ -204,10 +208,12 @@ function renderPolynomialDivision() {
   board.querySelector('[data-division-action="prev"]')?.addEventListener('click', () => {
     divisionStepIndex = Math.max(0, divisionStepIndex - 1);
     renderPolynomialDivision();
+    board.querySelector('[data-division-action="prev"]:enabled, [data-division-action="next"]').focus({ preventScroll: true });
   });
   board.querySelector('[data-division-action="next"]')?.addEventListener('click', () => {
     divisionStepIndex = divisionStepIndex === divisionSteps.length - 1 ? 0 : divisionStepIndex + 1;
     renderPolynomialDivision();
+    board.querySelector('[data-division-action="next"]').focus({ preventScroll: true });
   });
 }
 
@@ -234,6 +240,150 @@ function dimensionLabel(text, className) {
   return node;
 }
 
+function drawCustomDiagram(diagram, board, current, showSteps) {
+  if (diagram.type === 'division') {
+    board.className = 'division-stage';
+    const work = createElement('div', { className: 'division-work' });
+    for (const { product, remainder } of (showSteps ? current?.rows : null) ?? []) {
+      work.append(
+        createElement('div', { className: 'division-row subtract', text: `− (${product})` }),
+        createElement('div', { className: 'division-row result', text: remainder }),
+      );
+    }
+    board.replaceChildren(
+      createElement('div', { className: 'division-left' }, [
+        createElement('div', { text: diagram.dividend }),
+        work,
+      ]),
+      createElement('div', { className: 'division-right' }, [
+        createElement('div', { className: 'division-divisor', text: diagram.divisor }),
+        createElement('div', { className: 'division-quotient', text: current?.quotient ?? '?' }),
+      ]),
+    );
+    return;
+  }
+  const [a, b] = diagram.labels;
+  const left = Math.max(0.35, diagram.a / Math.max(diagram.a, diagram.b));
+  const right = Math.max(0.35, diagram.b / Math.max(diagram.a, diagram.b));
+  if (diagram.type === 'square') {
+    board.className = 'square-board dimensioned-square-board';
+    board.style.setProperty('--a-size', `${left}fr`);
+    board.style.setProperty('--b-size', `${right}fr`);
+    board.replaceChildren(
+      dimensionLabel('', 'corner-label'),
+      dimensionLabel(`A = ${a}`, 'top-label param-blue'),
+      dimensionLabel(`B = ${b}`, 'top-label top-label-right param-orange'),
+      dimensionLabel(`A = ${a}`, 'side-label param-blue'),
+      dimensionLabel(`B = ${b}`, 'side-label side-label-bottom param-orange'),
+      block(current ? 'A²' : '?', 'term-blue square-piece-a2'),
+      block(current ? 'AB' : '?', 'term-mixed square-piece-ab-top'),
+      block(current ? 'AB' : '?', 'term-mixed square-piece-ab-bottom'),
+      block(current ? 'B²' : '?', 'term-orange square-piece-b2'),
+    );
+    return;
+  }
+  board.className = 'distribution-board';
+  board.style.setProperty('--left-width', `${left}fr`);
+  board.style.setProperty('--right-width', `${right}fr`);
+  board.replaceChildren(
+    dimensionLabel('', 'corner-label'),
+    dimensionLabel(a, 'top-label param-blue'),
+    dimensionLabel(b, 'top-label top-label-right param-red'),
+    dimensionLabel(diagram.height, 'side-label param-green'),
+    block(current ? diagram.pieces[0] : '?', 'term-blue'),
+    block(current ? diagram.pieces[1] : '?', 'term-red'),
+  );
+}
+
+function showCustomAlgebra() {
+  const params = new URLSearchParams(location.search);
+  if (!params.has('exemple')) return false;
+  const settings = algebraFromSearch();
+  const embedded = params.get('apercu') === '1';
+  const section = document.getElementById('exemple-personnalise');
+  const content = document.getElementById('algebra-example-content');
+  section.hidden = false;
+  content.className = 'algebra-example-content';
+
+  if (embedded) document.body.classList.add('algebra-embedded');
+  if (embedded || settings?.solo) {
+    document.body.classList.add('algebra-personalized');
+    for (const id of ['animations-js', 'videos-manim']) document.getElementById(id).hidden = true;
+    document.querySelectorAll('.hero-actions a[href^="#"]').forEach((link) => { link.hidden = true; });
+  }
+  if (settings) document.getElementById('algebra-customize').href = exampleLink(settings, './personnaliser.html').split('#')[0];
+
+  let exercise;
+  try {
+    if (!settings) throw new Error('Cet exemple est illisible. Ouvre l’éditeur pour le recréer.');
+    exercise = compileAlgebra(settings);
+  } catch (error) {
+    content.textContent = error.message;
+    return Boolean(embedded || settings?.solo);
+  }
+
+  setText('algebra-example-title', settings.title.trim() || algebraTypes[settings.type]);
+  const options = new Set(settings.show);
+  const board = createElement('div');
+  const details = createElement('div', { className: 'algebra-example-details' });
+  const actions = createElement('div', { className: 'algebra-example-actions' });
+  const progress = createElement('p', { className: 'chapter-meta', attrs: { role: 'status' } });
+  const equation = createElement('p', { className: 'expression-display' });
+  const explanation = createElement('p');
+  const previous = createElement('button', { className: 'btn btn-secondary', text: 'Précédent', attrs: { type: 'button' } });
+  const next = createElement('button', { className: 'btn btn-primary', attrs: { type: 'button' } });
+  const reveal = createElement('button', {
+    className: 'btn btn-primary',
+    text: 'Afficher la correction',
+    attrs: { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'algebra-correction' },
+  });
+  details.id = 'algebra-correction';
+  actions.append(previous, next);
+  if (options.has('steps')) details.append(progress);
+  details.append(equation);
+  if (options.has('explanations')) details.append(explanation);
+  if (options.has('steps')) details.append(actions);
+  content.append(createElement('p', { className: 'expression-display', text: exercise.initial }));
+
+  const showBoard = options.has('diagram') && exercise.diagram;
+  const showSteps = options.has('steps');
+  const last = exercise.steps.length - 1;
+  let visible = settings.answerMode === 'always';
+  let index = 0;
+  if (showBoard) content.append(board);
+  if (settings.answerMode === 'reveal') content.append(reveal);
+  content.append(details);
+
+  function draw() {
+    const current = visible ? exercise.steps[showSteps ? index : last] : null;
+    if (showBoard) drawCustomDiagram(exercise.diagram, board, current, showSteps);
+    details.hidden = !visible;
+    if (!current) return;
+    progress.textContent = `Étape ${index + 1} sur ${last + 1}`;
+    equation.textContent = current.line;
+    explanation.textContent = current.explanation;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.textContent = index === last ? 'Recommencer' : 'Étape suivante';
+  }
+  reveal.addEventListener('click', () => {
+    visible = !visible;
+    reveal.setAttribute('aria-expanded', String(visible));
+    reveal.textContent = visible ? 'Masquer la correction' : 'Afficher la correction';
+    draw();
+  });
+  previous.addEventListener('click', () => {
+    if (index === 0) return;
+    index--;
+    draw();
+  });
+  next.addEventListener('click', () => {
+    index = index === last ? 0 : index + 1;
+    draw();
+  });
+  draw();
+  return Boolean(embedded || settings.solo);
+}
+
 ['dist-a', 'dist-b', 'dist-k'].forEach((id) => {
   document.getElementById(id)?.addEventListener('input', renderDistribution);
 });
@@ -242,58 +392,10 @@ function dimensionLabel(text, className) {
   document.getElementById(id)?.addEventListener('input', renderSquareIdentity);
 });
 
-renderDistribution();
-renderSquareIdentity();
-renderFactorisation();
-renderPolynomialDivision();
-
-if (manimListNode) {
-  calculLitteralVideos
-    .slice()
-    .sort((a, b) => a.order - b.order)
-    .forEach((video) => {
-      const card = document.createElement('article');
-      card.className = 'manim-card';
-
-      const preview = document.createElement('div');
-      preview.className = 'manim-preview';
-
-      const player = document.createElement('video');
-      player.src = video.videoPath;
-      player.className = 'manim-player';
-      player.controls = true;
-      player.preload = 'metadata';
-      preview.append(player);
-
-      const content = document.createElement('div');
-      content.className = 'manim-card-content';
-
-      const chapter = document.createElement('p');
-      chapter.className = 'section-kicker';
-      chapter.textContent = 'Calcul littéral';
-
-      const title = document.createElement('h3');
-      title.textContent = video.title;
-
-      const description = document.createElement('p');
-      description.textContent = video.description;
-
-      const links = document.createElement('div');
-      links.className = 'card-links';
-
-      const videoLink = document.createElement('a');
-      videoLink.href = video.videoPath;
-      videoLink.className = 'btn btn-primary';
-      videoLink.textContent = 'Voir la vidéo';
-
-      const sourceLink = document.createElement('a');
-      sourceLink.href = video.sourcePath;
-      sourceLink.className = 'btn btn-secondary';
-      sourceLink.textContent = 'Code source';
-
-      links.append(videoLink, sourceLink);
-      content.append(chapter, title, description, links);
-      card.append(preview, content);
-      manimListNode.append(card);
-    });
+if (!showCustomAlgebra()) {
+  renderDistribution();
+  renderSquareIdentity();
+  renderFactorisation();
+  renderPolynomialDivision();
+  renderManimCards(manimListNode, calculLitteralVideos);
 }

@@ -123,7 +123,7 @@ bootNotionPage({
           let angleChoiceContainer = null;
           let actions = null;
 
-          fnSelect = createElement('select');
+          fnSelect = createElement('select', { attrs: { id: 'relation-function' } });
           fnSelect.innerHTML = `
             <option value="cos">cosinus</option>
             <option value="sin">sinus</option>
@@ -188,7 +188,7 @@ bootNotionPage({
           });
 
           controls.append(
-            createElement('span', { text: 'Fonction :' }),
+            createElement('label', { text: 'Fonction :', attrs: { for: 'relation-function' } }),
             fnSelect
           );
 

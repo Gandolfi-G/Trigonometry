@@ -1,3 +1,4 @@
+import { renderManimCards } from './core/manim-cards.js';
 import { fonctionsExponentiellesVideos } from './content/fonctions-exponentielles-videos.js';
 import { VERSION_LABEL, RELEASE_DATE } from './core/version.js';
 
@@ -202,32 +203,4 @@ renderEuler();
 renderLog();
 renderLogRule();
 
-if (manimListNode) {
-  fonctionsExponentiellesVideos.slice().sort((a, b) => a.order - b.order).forEach((video) => {
-    const card = document.createElement('article');
-    card.className = 'manim-card';
-    const preview = document.createElement('div');
-    preview.className = 'manim-preview';
-    const player = document.createElement('video');
-    player.src = video.videoPath;
-    player.className = 'manim-player';
-    player.controls = true;
-    player.preload = 'metadata';
-    preview.append(player);
-    const content = document.createElement('div');
-    content.className = 'manim-card-content';
-    const chapter = document.createElement('p');
-    chapter.className = 'section-kicker';
-    chapter.textContent = 'Fonctions exponentielles';
-    const title = document.createElement('h3');
-    title.textContent = video.title;
-    const description = document.createElement('p');
-    description.textContent = video.description;
-    const links = document.createElement('div');
-    links.className = 'card-links';
-    links.innerHTML = `<a class="btn btn-primary" href="${video.videoPath}">Voir la vidéo</a><a class="btn btn-secondary" href="${video.sourcePath}">Code source</a>`;
-    content.append(chapter, title, description, links);
-    card.append(preview, content);
-    manimListNode.append(card);
-  });
-}
+renderManimCards(manimListNode, fonctionsExponentiellesVideos);

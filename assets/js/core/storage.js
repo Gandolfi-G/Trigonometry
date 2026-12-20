@@ -27,23 +27,27 @@ export function loadFromStorage(key, fallback = null) {
  * Écrit une valeur JSON en localStorage.
  * @param {string} key
  * @param {unknown} value
+ * @returns {boolean}
  */
 export function saveToStorage(key, value) {
   try {
     localStorage.setItem(buildKey(key), JSON.stringify(value));
+    return true;
   } catch {
-    // Ignoré volontairement : stockage facultatif.
+    return false;
   }
 }
 
 /**
  * Supprime une clé locale.
  * @param {string} key
+ * @returns {boolean}
  */
 export function removeFromStorage(key) {
   try {
     localStorage.removeItem(buildKey(key));
+    return true;
   } catch {
-    // Ignoré volontairement : stockage facultatif.
+    return false;
   }
 }

@@ -5,22 +5,45 @@ from limits_scene_utils import *
 class LimiteTrou(Scene):
     def construct(self):
         self.camera.background_color = BACKGROUND_COLOR
-        t = title("Limite en un point")
-        ax = axes(x_range=(-1, 5, 1), y_range=(-1, 7, 1))
-        graph = ax.plot(lambda x: x + 3, x_range=[-1, 5], color=BLUE_TERM, stroke_width=5)
-        hole = open_dot(ax.c2p(2, 5), ORANGE_TERM)
-        label_a = small_caption("x = a", ORANGE_TERM).next_to(ax.c2p(2, 0), DOWN)
-        label_l = small_caption("L = 5", GREEN_TERM).next_to(ax.c2p(0, 5), LEFT)
-        dashed_x = DashedLine(ax.c2p(2, 0), ax.c2p(2, 5), color=ORANGE_TERM)
-        dashed_y = DashedLine(ax.c2p(0, 5), ax.c2p(2, 5), color=GREEN_TERM)
-        left_dot = filled_dot(ax.c2p(0.2, 3.2), GREEN_TERM)
-        right_dot = filled_dot(ax.c2p(4.2, 7.2), GREEN_TERM)
-        text = caption("f(a) peut ne pas exister, mais f(x) approche L.", 25).to_edge(DOWN)
+        heading = title("Un trou peut avoir une limite")
+        ax, labels = lesson_axes((-1, 5, 1), (-1, 8, 1), [-1, 0, 1, 2, 3, 4, 5], [3, 4, 5, 6, 7])
+        def fn(x):
+            return x + 3
 
-        self.play(Write(t), Create(ax))
-        self.play(Create(graph), FadeIn(hole))
-        self.play(Create(dashed_x), Create(dashed_y), Write(label_a), Write(label_l))
-        self.play(FadeIn(left_dot), FadeIn(right_dot))
-        self.play(left_dot.animate.move_to(ax.c2p(1.8, 4.8)), right_dot.animate.move_to(ax.c2p(2.2, 5.2)), run_time=2)
-        self.play(Write(text))
-        self.wait(1)
+        branches = pair_of_branches(ax, 2, fn, fn)
+        hole = open_dot(ax.c2p(2, 5), WHITE, radius=0.105)
+        guides = VGroup(
+            DashedLine(ax.c2p(2, 0), ax.c2p(2, 5), color=GREY_B),
+            DashedLine(ax.c2p(0, 5), ax.c2p(2, 5), color=GREEN_TERM),
+        )
+        explanation = notes(
+            ("f(x) = (x² + x − 6) / (x − 2)", WHITE),
+            ("Pour x ≠ 2 : f(x) = x + 3", WHITE),
+            ("En 2 : le quotient est indéfini", VALUE_TERM),
+        )
+        left_x = ValueTracker(0.6)
+        right_x = ValueTracker(3.4)
+        markers = VGroup(
+            approach_marker(ax, left_x, fn, LEFT_TERM),
+            approach_marker(ax, right_x, fn, RIGHT_TERM),
+        )
+        readings = notes(
+            ("À gauche de 2", LEFT_TERM),
+            ("x = 1,9 → 1,99", LEFT_TERM),
+            ("f(x) = 4,9 → 4,99", LEFT_TERM),
+            ("À droite de 2", RIGHT_TERM),
+            ("x = 2,1 → 2,01", RIGHT_TERM),
+            ("f(x) = 5,1 → 5,01", RIGHT_TERM),
+        )
+
+        self.play(Write(heading), Create(ax), FadeIn(labels))
+        self.play(Create(branches), FadeIn(hole), FadeIn(explanation))
+        self.play(Create(guides))
+        self.wait(1.2)
+        self.play(FadeOut(explanation), FadeIn(markers), FadeIn(VGroup(*readings[:3])))
+        self.play(left_x.animate.set_value(1.9), run_time=1.8)
+        self.play(FadeIn(VGroup(*readings[3:])), right_x.animate.set_value(2.1), run_time=1.8)
+        self.play(left_x.animate.set_value(1.99), right_x.animate.set_value(2.01), run_time=0.75)
+        self.play(FadeOut(markers))
+        self.play(Write(conclusion("Les deux côtés tendent vers 5. Le point (2 ; 5) reste exclu.")))
+        self.wait(2.5)

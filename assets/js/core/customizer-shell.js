@@ -1,7 +1,7 @@
 import { buildSearchFromConfig, hasKnownQueryParams, parseConfigFromSearch } from './query-params.js';
 import { loadFromStorage, removeFromStorage, saveToStorage } from './storage.js';
 import { VERSION_LABEL } from './version.js';
-import { unique } from './utils.js';
+import { createElement, unique } from './utils.js';
 
 /**
  * Rend un customizer générique pour une notion.
@@ -45,6 +45,13 @@ export function bootCustomizerPage(options) {
     return;
   }
 
+  const feedback = createElement('p', {
+    className: 'customizer-feedback',
+    attrs: { role: 'status' },
+  });
+  resetButton?.parentElement.after(feedback);
+  formNode.addEventListener('submit', (event) => event.preventDefault());
+
   const onChange = () => {
     state.config = readForm(formNode, schema, state.config);
     refreshPreview();
@@ -54,38 +61,33 @@ export function bootCustomizerPage(options) {
   refreshPreview();
 
   openButton?.addEventListener('click', () => {
-    window.open(previewNode?.textContent || '#', '_blank');
+    window.open(openButton.dataset.targetUrl, '_blank', 'noopener');
   });
 
   copyButton?.addEventListener('click', async () => {
     const text = previewNode?.textContent || '';
     try {
       await navigator.clipboard.writeText(text);
-      copyButton.textContent = 'URL copiée';
-      setTimeout(() => {
-        copyButton.textContent = 'Copier l’URL';
-      }, 1400);
+      feedback.textContent = 'URL copiée.';
     } catch {
-      copyButton.textContent = 'Copie impossible';
-      setTimeout(() => {
-        copyButton.textContent = 'Copier l’URL';
-      }, 1400);
+      feedback.textContent = 'Copie automatique indisponible. Tu peux sélectionner l’URL ci-dessus.';
     }
   });
 
   saveButton?.addEventListener('click', () => {
-    saveToStorage(storageKey, state.config);
-    saveButton.textContent = 'Configuration sauvegardée';
-    setTimeout(() => {
-      saveButton.textContent = 'Sauvegarder';
-    }, 1400);
+    feedback.textContent = saveToStorage(storageKey, state.config)
+      ? 'Configuration sauvegardée.'
+      : 'Le navigateur bloque la sauvegarde locale.';
   });
 
   resetButton?.addEventListener('click', () => {
     state.config = structuredClone(defaults);
-    removeFromStorage(storageKey);
+    const removed = removeFromStorage(storageKey);
     renderForm(formNode, schema, state.config, onChange);
     refreshPreview();
+    feedback.textContent = removed
+      ? 'Options réinitialisées.'
+      : 'Options réinitialisées. La sauvegarde locale n’a pas pu être effacée.';
   });
 
   function refreshPreview() {
@@ -110,10 +112,12 @@ function renderForm(formNode, schema, config, onChange) {
 
     const label = document.createElement('label');
     label.className = 'customizer-label';
+    label.id = `customizer-${key}-label`;
     label.textContent = field.label || key;
 
     const help = document.createElement('p');
     help.className = 'customizer-help';
+    help.id = `customizer-${key}-help`;
     help.textContent = field.description || '';
 
     row.append(label);
@@ -203,7 +207,18 @@ function renderForm(formNode, schema, config, onChange) {
       row.append(input);
     }
 
-    row.append(help);
+    const fieldControl = row.lastElementChild;
+    if (fieldControl.matches('input, select')) {
+      fieldControl.id = `customizer-${key}`;
+      label.htmlFor = fieldControl.id;
+    } else {
+      fieldControl.setAttribute('role', field.type === 'enum' ? 'radiogroup' : 'group');
+      fieldControl.setAttribute('aria-labelledby', label.id);
+    }
+    if (help.textContent) {
+      fieldControl.setAttribute('aria-describedby', help.id);
+      row.append(help);
+    }
     formNode.append(row);
   });
 }
@@ -263,7 +278,7 @@ function sanitizeConfig(schema, rawConfig, defaults) {
 
     if (field.type === 'csv') {
       const tokens = Array.isArray(value) ? value.filter((token) => field.values.includes(token)) : [];
-      cleaned[key] = tokens.length > 0 ? unique(tokens) : [...fallback];
+      cleaned[key] = Array.isArray(value) ? unique(tokens) : [...fallback];
       return;
     }
 

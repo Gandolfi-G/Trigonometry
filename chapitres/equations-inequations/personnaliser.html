@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personnaliser un exemple - Équations et inéquations</title>
+    <link rel="stylesheet" href="/Trigonometry/assets/css/base.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/layout.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/customizer.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/example-editor.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/calcul-litteral.css" />
+  </head>
+  <body>
+    <main class="page-shell example-editor algebra-editor">
+      <header class="site-header">
+        <a href="./" class="site-brand"><strong>Équations et inéquations</strong><span>Retour au chapitre 2</span></a>
+      </header>
+      <h1>Créer un exemple de résolution</h1>
+      <div class="customizer-layout">
+        <form class="customizer-panel example-editor-form" id="example-form" data-chapter="equations">
+          <label>Titre <input name="title" maxlength="60" placeholder="Facultatif" /></label>
+          <label>Type d’exercice <select name="type"></select></label>
+          <div class="example-editor-fields" data-exercise-types="linear inequality">
+            <label>Membre gauche <input name="left" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+            <label>Membre droit <input name="right" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+          </div>
+          <div class="example-editor-fields" data-exercise-types="inequality" hidden>
+            <label>Signe de l’inégalité <select name="sign"><option>&lt;</option><option>≤</option><option>&gt;</option><option>≥</option></select></label>
+          </div>
+          <div class="example-editor-fields" data-exercise-types="quadratic" hidden>
+            <label>Expression à égaler à zéro <input name="model" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+          </div>
+          <div class="example-editor-fields" data-exercise-types="system" hidden>
+            <label>Droite 1 : y = <input name="first" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+            <label>Droite 2 : y = <input name="second" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+          </div>
+          <div class="example-editor-fields" data-exercise-types="intervals" hidden>
+            <label>Intervalle I <input name="i" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+            <label>Intervalle J <input name="j" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+            <label>Opération <select name="operation"><option value="intersection">Intersection (I ∩ J)</option><option value="union">Réunion (I ∪ J)</option><option value="difference">Différence (I ∖ J)</option></select></label>
+            <p class="customizer-help">Exemples de bornes finies : <code>[1 ; 5]</code>, <code>]3 ; 8]</code>.</p>
+          </div>
+          <details>
+            <summary>Syntaxe des expressions</summary>
+            <p class="customizer-help">Utilise <code>x</code>, des parenthèses et des exposants entiers. Exemples : <code>3x − 4</code>, <code>x^2 + 5x + 6</code>, <code>(3/2)x</code> ou <code>0,5x</code>.</p>
+          </details>
+          <fieldset class="example-editor-visibility">
+            <legend>Éléments visibles</legend>
+            <div class="example-editor-choices" id="example-visibility"></div>
+            <label><input name="solo" type="checkbox" /> Afficher uniquement cet exemple</label>
+          </fieldset>
+          <label>Correction
+            <select name="answerMode">
+              <option value="reveal">À révéler sur demande</option>
+              <option value="always">Visible dès le départ</option>
+              <option value="hidden">Masquée</option>
+            </select>
+          </label>
+          <p class="example-feedback" id="example-feedback" role="status"></p>
+          <button type="submit" class="btn btn-primary">Actualiser l’aperçu</button>
+        </form>
+
+        <section class="customizer-panel example-editor-preview" aria-labelledby="example-preview-title">
+          <h2 id="example-preview-title">Aperçu</h2>
+          <div class="action-row">
+            <a class="btn btn-primary" id="example-open">Ouvrir l’animation</a>
+            <button type="button" class="btn btn-secondary" id="example-copy">Copier le lien</button>
+          </div>
+          <iframe id="example-preview" title="Aperçu de l’exemple"></iframe>
+          <label>Lien de l’exemple <input id="example-url" readonly /></label>
+          <div class="example-editor-pair">
+            <label>Exemples enregistrés <select id="example-library"><option value="">Nouvel exemple</option></select></label>
+            <button type="button" class="btn btn-secondary" id="example-save">Enregistrer</button>
+          </div>
+          <p class="example-feedback" id="library-feedback" role="status"></p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/Trigonometry/assets/js/exercices-personnaliser.js"></script>
+  </body>
+</html>

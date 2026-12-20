@@ -150,6 +150,7 @@ export function mountRadianAnimation(target) {
   const slider = createElement('input', {
     attrs: {
       type: 'range',
+      'aria-label': 'Progression de la construction du radian',
       min: '0',
       max: '3',
       step: '0.001',

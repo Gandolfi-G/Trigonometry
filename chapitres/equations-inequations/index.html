@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/Trigonometry/assets/css/base.css" />
     <link rel="stylesheet" href="/Trigonometry/assets/css/layout.css" />
     <link rel="stylesheet" href="/Trigonometry/assets/css/blocks.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/exercices-personnalises.css" />
   </head>
   <body>
     <main class="page-shell">
@@ -29,6 +30,7 @@
           </p>
         </div>
         <div class="hero-actions" aria-label="Accès rapides">
+          <a class="btn btn-secondary" href="./personnaliser.html" id="custom-exercise-edit">Personnaliser</a>
           <a class="btn btn-primary" href="#animations-js">Animations JS</a>
           <a class="btn btn-secondary" href="#videos-manim">Vidéos Manim</a>
         </div>
@@ -36,8 +38,7 @@
 
       <section class="platform-section" id="animations-js">
         <div class="section-heading">
-          <p class="section-kicker">Partie 1</p>
-          <h2>Animations interactives JavaScript</h2>
+          <h2>Animations interactives</h2>
           <p>Chaque animation reprend une idée structurante du cours.</p>
         </div>
 
@@ -181,8 +182,7 @@
 
       <section class="platform-section" id="videos-manim">
         <div class="section-heading">
-          <p class="section-kicker">Partie 2</p>
-          <h2>Vidéos Manim et code source</h2>
+          <h2>Vidéos Manim</h2>
           <p>Les vidéos suivent le plan du PDF fourni : équations, systèmes, intervalles et inéquations.</p>
         </div>
         <div class="manim-grid" id="manim-list"></div>
@@ -195,5 +195,6 @@
     </main>
 
     <script type="module" src="/Trigonometry/assets/js/chapter-equations-inequations.js"></script>
+    <script type="module" src="/Trigonometry/assets/js/core/chapter-navigation.js"></script>
   </body>
 </html>

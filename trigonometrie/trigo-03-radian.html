@@ -238,10 +238,12 @@ function attachRadianUI(demo, controlsId) {
   root.style.gap = '8px';
   root.style.alignItems = 'center';
 
-  const label = document.createElement('span');
+  const label = document.createElement('label');
   label.textContent = 'Phase:';
   const slider = document.createElement('input');
   slider.type = 'range'; slider.min = '0'; slider.max = '3'; slider.step = '0.001'; slider.value = '0';
+  slider.id = 'radian-progress';
+  label.htmlFor = slider.id;
   slider.style.width = '280px';
 
   const phaseChip = document.createElement('span');

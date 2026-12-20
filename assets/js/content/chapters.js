@@ -55,7 +55,7 @@ export const chapters = [
     title: 'Limites et continuité',
     description: 'Explorer les comportements limites et la continuité des fonctions.',
     path: '/Trigonometry/chapitres/limites-continuite/index.html',
-    jsCount: 6,
+    jsCount: 5,
     manimCount: 6,
     notionIds: [],
   },

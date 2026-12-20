@@ -14,38 +14,33 @@
         <div class="title-row">
           <a href="/Trigonometry/index.html" class="site-brand">
             <strong>Maths Animées</strong>
-            <span>Animations JavaScript et vidéos Manim</span>
           </a>
           <span class="version-pill" id="site-version"></span>
         </div>
       </header>
 
-      <section class="hero platform-hero">
-        <div>
-          <p class="section-kicker">Sommaire général</p>
-          <h1>Choisis un chapitre, puis construis ses animations et ses vidéos.</h1>
-          <p class="home-lead">
-            Les chapitres en cours regroupent des animations interactives JavaScript et des vidéos pédagogiques créées avec Python Manim, avec le code source associé.
-          </p>
+      <section class="platform-section chapter-directory" id="chapitres">
+        <div class="directory-heading">
+          <div>
+            <p class="section-kicker">Programme de mathématiques</p>
+            <h1>Les chapitres</h1>
+            <p>Du calcul littéral aux probabilités.</p>
+          </div>
+          <label class="directory-search" for="chapter-search" hidden>
+            Rechercher un chapitre
+            <input id="chapter-search" type="search" placeholder="Ex. : trigonométrie" autocomplete="off" />
+          </label>
         </div>
-      </section>
-
-      <section class="platform-section" id="chapitres">
-        <div class="section-heading">
-          <h2>Chapitres de mathématiques</h2>
-          <p>
-            Avance chapitre par chapitre : les pages déjà préparées proposent les manipulations et les vidéos, les autres servent de feuille de route.
-          </p>
-        </div>
-        <div class="chapter-grid chapter-grid-wide" id="chapter-list"></div>
+        <p id="chapter-search-status" class="directory-search-status" role="status" hidden></p>
+        <div class="directory-list" id="chapter-list"></div>
       </section>
 
       <footer class="site-footer">
         <p>
           Documentation :
-          <a href="/Trigonometry/docs/README.md">README</a>,
-          <a href="/Trigonometry/docs/MANIM.md">MANIM</a>,
-          <a href="/Trigonometry/docs/TRIGONOMETRIE_MANIM_STORYBOARD.md">STORYBOARD TRIGO</a>
+          <a href="/Trigonometry/docs/README.md">Projet</a> ·
+          <a href="/Trigonometry/docs/MANIM.md">Manim</a> ·
+          <a href="/Trigonometry/docs/TRIGONOMETRIE_MANIM_STORYBOARD.md">Storyboard de trigonométrie</a>
         </p>
         <p>Dernière publication : <span id="release-date"></span></p>
       </footer>

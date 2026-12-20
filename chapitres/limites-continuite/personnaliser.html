@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personnaliser un exemple - Limites et continuité</title>
+    <link rel="stylesheet" href="/Trigonometry/assets/css/base.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/layout.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/customizer.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/example-editor.css" />
+  </head>
+  <body>
+    <main class="page-shell example-editor">
+      <header class="site-header">
+        <a href="./" class="site-brand"><strong>Limites et continuité</strong><span>Retour au chapitre 6</span></a>
+      </header>
+      <h1>Créer un exemple de limite</h1>
+      <div class="customizer-layout">
+        <form class="customizer-panel example-editor-form" id="example-form">
+          <label>Titre <input name="title" maxlength="60" /></label>
+          <label>Type de fonction
+            <select name="mode">
+              <option value="single">Une seule formule</option>
+              <option value="piecewise">Fonction par morceaux</option>
+            </select>
+          </label>
+          <div class="example-editor-fields" id="single-formula">
+            <label>Formule f(x) <input name="expression" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+            <label>Côtés du domaine
+              <select name="domain">
+                <option value="both">À gauche et à droite de a</option>
+                <option value="left">À gauche de a</option>
+                <option value="right">À droite de a</option>
+              </select>
+            </label>
+          </div>
+          <div class="example-editor-fields" id="piecewise-formulas" hidden>
+            <label>Formule pour x &lt; a <input name="left" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+            <label>Formule pour x &gt; a <input name="right" maxlength="120" spellcheck="false" autocapitalize="off" /></label>
+            <p class="customizer-help">Une formule vide laisse ce côté hors du domaine.</p>
+          </div>
+          <details>
+            <summary>Syntaxe des formules</summary>
+            <p class="customizer-help"><code>(x^2 - 4)/(x - 2)</code>, <code>sqrt(x)</code>, <code>abs(x)</code>, <code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code>, <code>exp(x)</code>, <code>ln(x)</code>, <code>log10(x)</code>, <code>floor(x)</code>, <code>ceil(x)</code>. Constantes <code>pi</code> et <code>e</code>. Pour multiplier, utilise <code>*</code>.</p>
+          </details>
+          <div class="example-editor-pair">
+            <label>Abscisse a <input name="a" inputmode="decimal" maxlength="20" /></label>
+            <label>Largeur de chaque côté <input name="radius" inputmode="decimal" maxlength="20" /></label>
+          </div>
+          <label>Valeur au point f(a)
+            <select name="pointMode">
+              <option value="formula">Calculer avec la formule</option>
+              <option value="undefined">Indéfinie</option>
+              <option value="manual">Choisir une valeur</option>
+            </select>
+          </label>
+          <label id="manual-point" hidden>Valeur choisie <input name="point" inputmode="decimal" maxlength="20" /></label>
+
+          <fieldset class="example-editor-visibility">
+            <legend>Éléments visibles</legend>
+            <div class="example-editor-choices" id="example-visibility"></div>
+            <label><input name="solo" type="checkbox" /> Afficher uniquement cet exemple</label>
+          </fieldset>
+          <label>Correction
+            <select name="answerMode">
+              <option value="reveal">À révéler sur demande</option>
+              <option value="always">Visible dès le départ</option>
+              <option value="hidden">Masquée</option>
+            </select>
+          </label>
+          <label>Texte de correction <textarea name="answer" rows="3" maxlength="450" placeholder="Par exemple : les deux côtés tendent vers 4."></textarea></label>
+          <p class="limit-conclusion" id="example-feedback" role="status"></p>
+          <button type="submit" class="btn btn-primary">Actualiser l’aperçu</button>
+        </form>
+
+        <section class="customizer-panel example-editor-preview" aria-labelledby="example-preview-title">
+          <h2 id="example-preview-title">Aperçu</h2>
+          <div class="action-row">
+            <a class="btn btn-primary" id="example-open">Ouvrir l’animation</a>
+            <button type="button" class="btn btn-secondary" id="example-copy">Copier le lien</button>
+          </div>
+          <iframe id="example-preview" title="Aperçu de l’exemple"></iframe>
+          <label>Lien de l’exemple <input id="example-url" readonly /></label>
+          <div class="example-editor-pair">
+            <label>Exemples enregistrés <select id="example-library"><option value="">Nouvel exemple</option></select></label>
+            <button type="button" class="btn btn-secondary" id="example-save">Enregistrer</button>
+          </div>
+          <p class="limit-conclusion" id="library-feedback" role="status"></p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/Trigonometry/assets/js/limites-personnaliser.js"></script>
+  </body>
+</html>

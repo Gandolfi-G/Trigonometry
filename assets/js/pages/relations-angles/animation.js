@@ -165,6 +165,7 @@ export function mountRelationsAnimation(target, options) {
     angleSlider = createElement('input', {
       attrs: {
         type: 'range',
+        'aria-label': 'Angle de référence',
         min: '0',
         max: String(Math.round(Math.PI * 2 * 1000)),
         step: '1',

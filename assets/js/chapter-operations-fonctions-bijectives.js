@@ -1,3 +1,4 @@
+import { renderManimCards } from './core/manim-cards.js';
 import { operationsFonctionsBijectivesVideos } from './content/operations-fonctions-bijectives-videos.js';
 import { VERSION_LABEL, RELEASE_DATE } from './core/version.js';
 
@@ -364,34 +365,6 @@ function renderInverse() {
   drawDot(env, y, x, COLORS.orange, 7);
 }
 
-function renderVideoCards() {
-  if (!manimListNode) return;
-  manimListNode.innerHTML = '';
-  operationsFonctionsBijectivesVideos.slice().sort((a, b) => a.order - b.order).forEach((video) => {
-    const card = document.createElement('article');
-    card.className = 'manim-card';
-    const preview = document.createElement('div');
-    preview.className = 'manim-preview';
-    const player = document.createElement('video');
-    player.src = video.videoPath;
-    player.className = 'manim-player';
-    player.controls = true;
-    player.preload = 'metadata';
-    preview.append(player);
-    const content = document.createElement('div');
-    content.className = 'manim-card-content';
-    content.innerHTML = `
-      <p class="section-kicker">Opérations et bijections</p>
-      <h3>${video.title}</h3>
-      <p>${video.description}</p>
-      <div class="card-links">
-        <a class="btn btn-primary" href="${video.videoPath}">Voir la vidéo</a>
-        <a class="btn btn-secondary" href="${video.sourcePath}">Code source</a>
-      </div>`;
-    card.append(preview, content);
-    manimListNode.append(card);
-  });
-}
 
 document.getElementById('function-operation')?.addEventListener('change', renderOperation);
 document.getElementById('operation-x')?.addEventListener('input', renderOperation);
@@ -409,4 +382,4 @@ renderComposition();
 renderTransformation();
 renderBijection();
 renderInverse();
-renderVideoCards();
+renderManimCards(manimListNode, operationsFonctionsBijectivesVideos);

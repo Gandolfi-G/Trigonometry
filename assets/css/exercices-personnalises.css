@@ -1,0 +1,115 @@
+.exercise-solo .platform-section[hidden],
+.exercise-solo .hero-actions [hidden],
+.custom-exercise [hidden] {
+  display: none;
+}
+
+.custom-exercise {
+  max-width: 760px;
+}
+
+.custom-exercise h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.exercise-content,
+.exercise-correction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.exercise-content p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exercise-initial {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.exercise-line-0 { color: #176b87; }
+.exercise-line-1 { color: #a54120; }
+
+.exercise-graph {
+  aspect-ratio: 520 / 340;
+  height: auto;
+  max-height: 23rem;
+}
+
+.exercise-actions,
+.exercise-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.exercise-actions button {
+  min-height: 2.75rem;
+}
+
+.exercise-actions [aria-disabled="true"] {
+  color: var(--muted);
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+}
+
+.exercise-fields label {
+  display: grid;
+  flex: 1 1 8rem;
+  gap: 0.25rem;
+}
+
+.exercise-fields input {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.exercise-note {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.exercise-note:empty { display: none; }
+
+.exercise-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise-table td,
+.exercise-table th {
+  padding: 0.3rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.exercise-embedded .page-shell {
+  width: calc(100% - 1rem);
+  padding: 0;
+  display: flow-root;
+}
+
+.exercise-embedded .site-header,
+.exercise-embedded .platform-hero,
+.exercise-embedded .site-footer {
+  display: none;
+}
+
+.exercise-embedded .custom-exercise {
+  margin: 0.5rem auto;
+  border: 0;
+  box-shadow: none;
+}

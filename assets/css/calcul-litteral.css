@@ -1,0 +1,109 @@
+.algebra-example[hidden],
+.algebra-example [hidden],
+.algebra-embedded .platform-section[hidden],
+.algebra-personalized .platform-section[hidden],
+.algebra-personalized .hero-actions [hidden] {
+  display: none;
+}
+
+.algebra-example {
+  max-width: 760px;
+}
+
+.algebra-example h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.algebra-example-content,
+.algebra-example-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.algebra-example-content p,
+.algebra-example-details p {
+  margin: 0;
+}
+
+.algebra-example .expression-display,
+.algebra-example .division-stage {
+  overflow-wrap: anywhere;
+}
+
+.algebra-example .division-stage {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr);
+  font-size: 1rem;
+}
+
+.algebra-example .division-left,
+.algebra-example .division-right {
+  min-height: 7rem;
+}
+
+.algebra-example .division-left {
+  padding: 1rem 0.5rem 0.25rem 0;
+}
+
+.algebra-example .division-divisor,
+.algebra-example .division-quotient {
+  padding-inline: 0.5rem;
+}
+
+.algebra-example .division-row {
+  animation: none;
+}
+
+.algebra-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.algebra-example-actions .btn {
+  min-height: 2.75rem;
+}
+
+.algebra-example-actions button[aria-disabled="true"] {
+  background: var(--bg-soft);
+  color: var(--muted);
+  border-color: var(--border);
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+}
+
+.algebra-example .area-dimension {
+  overflow-wrap: anywhere;
+}
+
+.algebra-example .area-piece {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.algebra-example .distribution-board,
+.algebra-example .dimensioned-square-board {
+  grid-template-columns: 2rem minmax(0, var(--left-width, var(--a-size))) minmax(0, var(--right-width, var(--b-size)));
+  padding: 0.45rem;
+}
+
+.algebra-embedded .page-shell {
+  width: calc(100% - 1rem);
+  padding: 0;
+  display: flow-root;
+}
+
+.algebra-embedded .site-header,
+.algebra-embedded .platform-hero,
+.algebra-embedded .site-footer {
+  display: none;
+}
+
+.algebra-embedded .algebra-example {
+  margin: 0.5rem auto;
+  border: 0;
+  box-shadow: none;
+}

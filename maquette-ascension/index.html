@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths Animées | L'ascension</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="Maths Animées, accueil de la maquette"><span class="brand-symbol" aria-hidden="true">&pi;</span><span>maths<span class="brand-accent">animées.</span></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#parcours" aria-current="page">Mon ascension</a>
+      <a href="#chapitres">Chapitres</a>
+    </nav>
+    <a class="classic" href="../index.html">Site actuel <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <main>
+    <section class="landscape" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-flag" aria-hidden="true">&#9873;</span> CHAPITRE 01 / CALCUL LITTÉRAL</p>
+        <h1 id="page-title">Les maths,<br>vers les sommets.</h1>
+        <p class="intro">Un sentier, quatre étapes. Avance à ton rythme, un exercice à la fois.</p>
+        <a class="primary" id="hero-start" href="#exercice">Commencer l'ascension <span aria-hidden="true">&#8594;</span></a>
+      </div>
+      <div class="map">
+        <img class="mountain" src="./montagne.webp" alt="Un sentier sinueux grimpe entre les forêts et les rochers jusqu'au sommet d'une montagne alpine.">
+        <div class="trail" id="trail" aria-label="Étapes de l'ascension"></div>
+        <img class="mascot" src="./pi.png" alt="Pi, le compagnon randonneur en forme de lettre grecque pi, avec son bâton de marche.">
+        <div class="map-caption"><span class="map-mark"></span> MASSIF DE L'ALGÈBRE <span> / </span> 4 ÉTAPES</div>
+      </div>
+    </section>
+
+    <section class="route wrap" id="parcours" aria-labelledby="route-title">
+      <div class="route-heading">
+        <div><p class="eyebrow">TON PARCOURS</p><h2 id="route-title">À toi de jouer.</h2></div>
+        <div class="progress"><span id="progress-label">0 / 4 étapes</span><progress id="progress" max="4" value="0">0 sur 4</progress></div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <article class="exercise" id="exercice" aria-labelledby="exercise-title">
+        <div class="exercise-main">
+          <div class="exercise-heading"><p class="eyebrow" id="exercise-index">ÉTAPE 01</p><span id="exercise-level" class="level">Découverte</span></div>
+          <h3 id="exercise-title">Développer une expression</h3>
+          <p id="exercise-instruction"></p>
+          <div class="formula" id="formula"></div>
+          <form id="answer-form">
+            <label for="answer">Ta réponse</label>
+            <div class="answer-row"><input id="answer" type="text" placeholder="Ex. : 3x + 2" autocomplete="off" spellcheck="false" required><button class="primary" type="submit">Vérifier <span aria-hidden="true">&#8594;</span></button></div>
+          </form>
+          <p id="feedback" class="feedback" role="status" hidden></p>
+          <div class="exercise-links"><button class="text-action" id="hint" type="button" aria-expanded="false" aria-controls="hint-text">Afficher un indice</button><button class="text-action" id="next" type="button" hidden>Étape suivante &#8594;</button></div>
+          <p id="hint-text" class="hint" hidden></p>
+        </div>
+        <aside class="study">
+          <span class="eyebrow">LE REFUGE</span>
+          <h3>Un coup de pouce ?</h3>
+          <p>Revois la notion avant de poursuivre.</p>
+          <a class="study-link" href="../chapitres/calcul-litteral/#animations-js"><span class="study-icon" aria-hidden="true">&#9655;</span><span>Animation interactive<small>Manipuler et comprendre</small></span><span aria-hidden="true">&#8599;</span></a>
+          <a class="study-link" href="../chapitres/calcul-litteral/#videos-manim"><span class="study-icon" aria-hidden="true">&#9654;</span><span>Vidéos Manim<small>Revoir la démonstration</small></span><span aria-hidden="true">&#8599;</span></a>
+          <a class="study-link" href="../chapitres/calcul-litteral/personnaliser.html"><span class="study-icon" aria-hidden="true">&#43;</span><span>Créer un exemple<small>Personnaliser les exercices</small></span><span aria-hidden="true">&#8599;</span></a>
+        </aside>
+      </article>
+    </section>
+
+    <section class="catalog wrap" id="chapitres" aria-labelledby="catalog-title">
+      <p class="eyebrow">LA CARTE DES MASSIFS</p>
+      <h2 id="catalog-title">Tous les chapitres</h2>
+      <div id="chapter-list" class="chapters"></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="wordmark" href="./"><span class="brand-symbol" aria-hidden="true">&pi;</span><span>maths<span class="brand-accent">animées.</span></span></a><span>Maquette exploratoire · Site actuel inchangé</span><button class="text-action" id="reset" type="button">Réinitialiser mon ascension</button></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

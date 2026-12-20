@@ -53,9 +53,9 @@ export function bootNotionPage(options) {
     customizerLink.textContent = 'Personnaliser cette page';
 
     const homeLink = document.createElement('a');
-    homeLink.href = '/Trigonometry/index.html';
+    homeLink.href = '/Trigonometry/chapitres/trigonometrie/index.html#animations-js';
     homeLink.className = 'btn btn-ghost';
-    homeLink.textContent = 'Retour à l’accueil';
+    homeLink.textContent = 'Retour à la trigonométrie';
 
     linksNode.append(customizerLink, homeLink);
   }
@@ -71,5 +71,7 @@ export function bootNotionPage(options) {
   const blocks = buildBlocks({ config });
   const cleanup = renderBlocks(blocksNode, blocks);
 
-  window.addEventListener('beforeunload', cleanup, { once: true });
+  window.addEventListener('pagehide', (event) => {
+    if (!event.persisted) cleanup();
+  });
 }

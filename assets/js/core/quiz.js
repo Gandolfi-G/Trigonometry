@@ -9,7 +9,7 @@ export function renderQuiz(target, quiz) {
   const wrapper = createElement('div', { className: 'quiz' });
   const question = createElement('p', { className: 'quiz-question', text: quiz.question });
   const form = createElement('form', { className: 'quiz-form' });
-  const result = createElement('p', { className: 'quiz-result' });
+  const result = createElement('p', { className: 'quiz-result', attrs: { role: 'status' } });
 
   const choiceName = `quiz-${Math.random().toString(36).slice(2)}`;
 
@@ -39,15 +39,15 @@ export function renderQuiz(target, quiz) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const selectedIndex = Number(new FormData(form).get(choiceName));
+    const selected = new FormData(form).get(choiceName);
 
-    if (!Number.isInteger(selectedIndex)) {
+    if (selected === null) {
       result.textContent = 'Choisis une réponse avant de valider.';
       result.className = 'quiz-result quiz-result-neutral';
       return;
     }
 
-    const selectedChoice = quiz.choices[selectedIndex];
+    const selectedChoice = quiz.choices[Number(selected)];
     result.textContent = selectedChoice.explanation;
     result.className = selectedChoice.correct ? 'quiz-result quiz-result-ok' : 'quiz-result quiz-result-ko';
   });

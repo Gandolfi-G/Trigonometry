@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.2 - 2026-12-20
+
+- Interface : accueil avec recherche, navigation de chapitre et sommaire persistants, mise en page responsive et aperçus adaptatifs des éditeurs.
+- Chapitre 6 : animations et exercices enrichis sur la notation des limites, les limites latérales, les limites en un point non défini et la continuité ; six vidéos Manim mises à jour.
+- Chapitres 1, 2, 3 et 6 : création d'exemples personnalisés, choix des éléments visibles, corrections, sauvegarde locale et liens de partage.
+- Maquette exploratoire `maquette-ascension/` : parcours de calcul littéral en quatre étapes, paysage de montagne et mascotte Pi en style rubber hose. Le site principal reste inchangé par cette maquette.
+- Code : composants partagés pour les vidéos Manim, les éditeurs, les calculs polynomiaux, les intervalles et les graphiques.
+
 ## v0.2.1 - 2026-09-29
 
 - Accueil :

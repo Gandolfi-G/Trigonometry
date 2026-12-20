@@ -6,6 +6,11 @@
   box-shadow: var(--shadow);
 }
 
+.content-block,
+.block-body {
+  min-width: 0;
+}
+
 .content-block h2 {
   font-size: 1.05rem;
   margin-bottom: 0.3rem;
@@ -146,24 +151,17 @@
 .data-table tbody tr:hover td.col-cos { background: #ddf0fb; }
 .data-table tbody tr:hover td.col-sin { background: #ddfaeb; }
 
-.values-table,
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-}
+@media (max-width: 430px) {
+  .content-block {
+    padding: 0.75rem;
+  }
 
-.values-table th,
-.values-table td,
-.data-table th,
-.data-table td {
-  border: 1px solid var(--border);
-  padding: 0.42rem 0.5rem;
-  text-align: center;
-}
-
-.values-table th,
-.data-table th {
-  background: #eef4eb;
+  .values-table th,
+  .values-table td,
+  .data-table th,
+  .data-table td {
+    padding-inline: 0.32rem;
+  }
 }
 
 .quiz {
@@ -198,6 +196,10 @@
 .quiz-result-ok {
   color: var(--ok);
   background: #e3f4ec;
+}
+
+.quiz-result:empty {
+  padding: 0;
 }
 
 .quiz-result-ko {

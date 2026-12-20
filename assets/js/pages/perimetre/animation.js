@@ -131,6 +131,7 @@ export function mountPerimetreAnimation(target) {
   const slider = createElement('input', {
     attrs: {
       type: 'range',
+      'aria-label': 'Progression du déroulement du demi-cercle',
       min: '0',
       max: '1',
       step: '0.005',

@@ -12,7 +12,14 @@
 - Créer les animations JavaScript et vidéos Manim du chapitre sur les opérations, la composition et la bijectivité.
 - Construire visuellement la fonction racine carrée comme réciproque de la fonction carré restreinte.
 
-## v0.2.2 (prochaine étape)
+## v0.2.2 (publiée)
+
+- Harmoniser l'interface et la navigation sur ordinateur, tablette et téléphone.
+- Enrichir les animations et vidéos du chapitre 6.
+- Ajouter des éditeurs d'exemples pour les chapitres 1, 2, 3 et 6.
+- Explorer une direction graphique illustrée avec la maquette d'ascension.
+
+## Prochaines étapes
 
 - Améliorer l’accessibilité clavier des contrôles d’animation.
 - Ajouter des tests unitaires pour `query-params.js`.

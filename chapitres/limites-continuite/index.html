@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/Trigonometry/assets/css/base.css" />
     <link rel="stylesheet" href="/Trigonometry/assets/css/layout.css" />
     <link rel="stylesheet" href="/Trigonometry/assets/css/blocks.css" />
+    <link rel="stylesheet" href="/Trigonometry/assets/css/limites-continuite.css" />
   </head>
   <body>
     <main class="page-shell">
@@ -25,82 +26,192 @@
           <p class="section-kicker">Chapitre 6</p>
           <h1>Limites et continuité</h1>
           <p class="home-lead">
-            Observer ce qui se passe près d’un point, à l’infini, au voisinage d’une asymptote, puis relier ces idées à la continuité.
+            Lire une limite sur un graphe, comparer les deux côtés et décider si la fonction est continue.
           </p>
         </div>
-        <div class="hero-actions" aria-label="Accès rapides">
+        <nav class="hero-actions" aria-label="Accès rapides">
+          <a class="btn btn-secondary" href="./personnaliser.html" id="custom-example-edit">Personnaliser</a>
           <a class="btn btn-primary" href="#animations-js">Animations JS</a>
+          <a class="btn btn-secondary" href="#vrai-faux">Vrai ou faux</a>
           <a class="btn btn-secondary" href="#videos-manim">Vidéos Manim</a>
+        </nav>
+      </section>
+
+      <section class="platform-section algebra-lab limit-lab custom-limit" id="exemple-personnalise" hidden>
+        <h2 id="custom-example-title"></h2>
+        <p class="limit-conclusion" id="custom-example-target"></p>
+        <p id="custom-example-error" class="limit-conclusion" role="status" hidden></p>
+        <div class="limit-lab-layout" id="custom-example-layout">
+          <div class="limit-controls">
+            <div class="expression-display" id="custom-example-formula"></div>
+            <p class="limit-conclusion" id="custom-example-point"></p>
+            <div class="limit-side-buttons" id="custom-example-sides" role="group" aria-label="Côté observé">
+              <button type="button" class="btn btn-secondary" data-custom-side="left">Gauche</button>
+              <button type="button" class="btn btn-secondary" data-custom-side="right">Droite</button>
+              <button type="button" class="btn btn-secondary" data-custom-side="both">Les deux</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="custom-reveal" aria-controls="custom-answer" aria-expanded="false">Afficher la correction</button>
+            <p class="expression-display limit-conclusion" id="custom-answer" hidden></p>
+          </div>
+          <div class="limit-figure">
+            <canvas class="graph-canvas limit-plot" id="custom-example-canvas" width="520" height="340" role="img"></canvas>
+            <div class="limit-observation" id="custom-example-observation"></div>
+            <div class="limit-samples" id="custom-example-values" aria-live="polite"></div>
+          </div>
         </div>
       </section>
 
       <section class="platform-section" id="animations-js">
         <div class="section-heading">
-          <p class="section-kicker">Partie 1</p>
-          <h2>Animations interactives JavaScript</h2>
-          <p>Fais varier la position de x et observe la valeur vers laquelle la fonction se rapproche.</p>
+          <h2>Explorer les limites</h2>
         </div>
 
-        <div class="algebra-grid">
-          <article class="algebra-lab">
-            <h3>Limite en un point</h3>
-            <div class="control-row">
-              <label>x approche 2 <input id="hole-x" type="range" min="-1.5" max="1.5" step="0.01" value="-1.1" /></label>
+        <article class="algebra-lab limit-lab" id="lire-une-limite">
+          <h3>Que signifie l’écriture d’une limite ?</h3>
+          <div class="limit-lab-layout">
+            <div class="limit-controls">
+              <div class="limit-notation" role="math" aria-label="La limite de f de x quand x tend vers 2 est égale à 5">
+                <span class="limit-operator"><span>lim</span><span data-notation-part="inputs">x → 2</span></span>
+                <span data-notation-part="images">f(x)</span>
+                <span data-notation-part="result">= 5</span>
+              </div>
+              <p class="limit-notation-example">Exemple : <strong>f(x) = x + 3 pour x ≠ 2</strong>. Il manque le point (2 ; 5).</p>
+              <div class="limit-step-buttons" role="group" aria-label="Lire la notation par étapes">
+                <button type="button" class="btn btn-secondary" data-notation-step="inputs" aria-pressed="true">1. Choisir x</button>
+                <button type="button" class="btn btn-secondary" data-notation-step="images" aria-pressed="false">2. Lire f(x)</button>
+                <button type="button" class="btn btn-secondary" data-notation-step="result" aria-pressed="false">3. Lire la limite</button>
+              </div>
+              <p class="limit-notation-explanation" id="notation-explanation" role="status"></p>
             </div>
-            <div class="expression-display" id="hole-result"></div>
-            <canvas class="graph-canvas" id="hole-canvas" width="520" height="320"></canvas>
-          </article>
-
-          <article class="algebra-lab">
-            <h3>Limites latérales</h3>
-            <div class="control-row">
-              <label>x approche 0 <input id="side-x" type="range" min="-2" max="2" step="0.01" value="-1.2" /></label>
+            <div class="limit-figure">
+              <canvas class="graph-canvas limit-plot" id="notation-canvas" width="520" height="340" role="img"></canvas>
+              <div class="limit-observation" id="notation-observation"></div>
+              <table class="limit-notation-values" id="notation-values" aria-label="Abscisses proches de 2 et leurs images">
+                <thead><tr><th scope="col">Côté</th><th scope="col">Abscisse x</th><th scope="col">Image f(x)</th></tr></thead>
+                <tbody>
+                  <tr class="limit-left"><th scope="row">Gauche</th><td id="notation-left-x"></td><td id="notation-left-y"></td></tr>
+                  <tr class="limit-right"><th scope="row">Droite</th><td id="notation-right-x"></td><td id="notation-right-y"></td></tr>
+                </tbody>
+              </table>
+              <p class="chapter-meta">Le cercle vide est à la hauteur 5 : la courbe s’en approche, alors que f(2) est indéfinie.</p>
             </div>
-            <div class="expression-display" id="side-result"></div>
-            <canvas class="graph-canvas" id="side-canvas" width="520" height="320"></canvas>
-          </article>
+          </div>
+        </article>
 
+        <article class="algebra-lab limit-lab limit-secondary" id="limites-laterales">
+          <h3>Limite à gauche, limite à droite et valeur au point</h3>
+          <div class="limit-lab-layout">
+            <div class="limit-controls">
+              <label for="local-case">Exemple</label>
+              <select id="local-case">
+                <optgroup label="Mêmes limites latérales en 2">
+                  <option value="hole">Trou en x = 2</option>
+                  <option value="relocated">Point déplacé en x = 2</option>
+                  <option value="filled">Trou comblé en x = 2</option>
+                </optgroup>
+                <optgroup label="Comparer les côtés">
+                  <option value="sign">Fonction signe en x = 0</option>
+                  <option value="floor">Partie entière en x = 2</option>
+                  <option value="piecewise">Deux formules qui se rejoignent en x = 1</option>
+                  <option value="sqrt">Racine carrée au bord du domaine</option>
+                </optgroup>
+              </select>
+              <div class="expression-display" id="local-formula"></div>
+              <div class="limit-side-buttons" role="group" aria-label="Côtés à observer">
+                <button type="button" class="btn btn-secondary" data-limit-side="left" aria-pressed="false">Gauche</button>
+                <button type="button" class="btn btn-secondary" data-limit-side="right" aria-pressed="false">Droite</button>
+                <button type="button" class="btn btn-secondary" data-limit-side="both" aria-pressed="true">Les deux</button>
+              </div>
+              <dl class="limit-readings">
+                <div class="limit-left"><dt id="local-left-title">À gauche</dt><dd id="local-left"></dd></div>
+                <div class="limit-right"><dt id="local-right-title">À droite</dt><dd id="local-right"></dd></div>
+                <div class="limit-value"><dt>Valeur au point</dt><dd id="local-value"></dd></div>
+              </dl>
+            </div>
+            <div class="limit-figure">
+              <canvas class="graph-canvas limit-plot" id="local-canvas" width="520" height="340" role="img"></canvas>
+              <div class="limit-observation" id="local-observation"></div>
+              <div id="local-samples" class="limit-samples"></div>
+              <p class="chapter-meta">Cercle vide : point exclu. Point violet plein : valeur de la fonction en <var>a</var>.</p>
+            </div>
+          </div>
+          <p class="expression-display limit-conclusion" id="local-result" aria-live="polite"></p>
+        </article>
+
+        <div class="algebra-grid limit-secondary">
           <article class="algebra-lab">
             <h3>Asymptote verticale</h3>
-            <div class="control-row">
-              <label>x approche 1 <input id="vertical-x" type="range" min="-1.8" max="1.8" step="0.01" value="-0.9" /></label>
-            </div>
-            <div class="expression-display" id="vertical-result"></div>
-            <canvas class="graph-canvas" id="vertical-canvas" width="520" height="320"></canvas>
+            <label for="vertical-case">Fonction</label>
+            <select id="vertical-case">
+              <option value="opposite">x / (x − 1)</option>
+              <option value="same">1 / (x − 1)²</option>
+            </select>
+            <canvas class="graph-canvas limit-plot" id="vertical-canvas" width="520" height="340" role="img"></canvas>
+            <div class="limit-observation" id="vertical-observation"></div>
+            <div class="limit-samples" id="vertical-samples"></div>
+            <p class="expression-display limit-conclusion" id="vertical-result" aria-live="polite"></p>
           </article>
 
-          <article class="algebra-lab">
-            <h3>Asymptote horizontale</h3>
-            <div class="control-row">
-              <label>zoom horizontal <input id="infinity-zoom" type="range" min="4" max="18" step="1" value="8" /></label>
-            </div>
-            <div class="expression-display">f(x) = (2x - 5) / (x - 1), donc y = 2 à l’infini.</div>
-            <canvas class="graph-canvas" id="infinity-canvas" width="520" height="320"></canvas>
-          </article>
-
-          <article class="algebra-lab">
-            <h3>Indétermination 0/0</h3>
-            <div class="expression-display" id="factor-result"></div>
-            <canvas class="graph-canvas" id="factor-canvas" width="520" height="320"></canvas>
-            <p class="chapter-meta">Factoriser permet de remplacer la fonction par une expression équivalente autour du trou.</p>
-          </article>
-
-          <article class="algebra-lab">
-            <h3>Continuité</h3>
-            <div class="control-row">
-              <label>valeur f(1) <input id="continuity-value" type="range" min="-2" max="4" step="1" value="2" /></label>
-            </div>
-            <div class="expression-display" id="continuity-result"></div>
-            <canvas class="graph-canvas" id="continuity-canvas" width="520" height="320"></canvas>
+          <article class="algebra-lab" id="limites-infini">
+            <h3>À l’infini : horizontale ou oblique</h3>
+            <label for="infinity-case">Fonction</label>
+            <select id="infinity-case">
+              <option value="zero">(x − 1) / (x² + 2)</option>
+              <option value="three">(3x + 2) / (x − 5)</option>
+              <option value="diagonal">(x² − x + 2) / (x − 2)</option>
+            </select>
+            <canvas class="graph-canvas limit-plot" id="infinity-canvas" width="520" height="340" role="img"></canvas>
+            <div class="limit-observation" id="infinity-observation"></div>
+            <p class="limit-samples" id="infinity-samples"></p>
+            <p class="expression-display limit-conclusion" id="infinity-result" aria-live="polite"></p>
           </article>
         </div>
+
+        <article class="algebra-lab limit-lab limit-secondary" id="limites-calcul">
+          <h3>Calculer une limite après une forme 0/0</h3>
+          <div class="limit-lab-layout">
+            <div class="limit-controls">
+              <label for="factor-case">Exemple</label>
+              <select id="factor-case">
+                <option value="course">(x² + x − 6) / (x − 2)</option>
+                <option value="exercise">(x² − 4) / (x − 2)</option>
+                <option value="compare">(x² − 1) / (x − 1)</option>
+              </select>
+              <p class="chapter-meta" id="factor-progress"></p>
+              <ol class="limit-steps" id="factor-steps" aria-live="polite"></ol>
+              <div class="limit-step-buttons">
+                <button type="button" class="btn btn-secondary" id="factor-prev">Précédent</button>
+                <button type="button" class="btn btn-primary" id="factor-next">Étape suivante</button>
+              </div>
+            </div>
+            <div class="limit-figure">
+              <canvas class="graph-canvas limit-plot" id="factor-canvas" width="520" height="340" role="img"></canvas>
+              <p class="chapter-meta" id="factor-domain"></p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="platform-section" id="vrai-faux">
+        <div class="section-heading"><h2>Vrai ou faux ?</h2></div>
+        <article class="algebra-lab limit-quiz">
+          <p class="chapter-meta" id="limit-quiz-progress"></p>
+          <h3 id="limit-quiz-question"></h3>
+          <div class="limit-step-buttons" role="group" aria-labelledby="limit-quiz-question">
+            <button type="button" class="btn btn-secondary" data-limit-answer="true" aria-pressed="false">Vrai</button>
+            <button type="button" class="btn btn-secondary" data-limit-answer="false" aria-pressed="false">Faux</button>
+          </div>
+          <p class="limit-conclusion" id="limit-quiz-feedback" role="status"></p>
+          <div class="limit-step-buttons">
+            <button type="button" class="btn btn-secondary" id="limit-quiz-prev">Précédent</button>
+            <button type="button" class="btn btn-primary" id="limit-quiz-next">Suivant</button>
+          </div>
+        </article>
       </section>
 
       <section class="platform-section" id="videos-manim">
         <div class="section-heading">
-          <p class="section-kicker">Partie 2</p>
-          <h2>Vidéos Manim et code source</h2>
-          <p>Les vidéos suivent le fil du cours : définition de limite, extensions, calculs et continuité.</p>
+          <h2>Vidéos Manim</h2>
         </div>
         <div class="manim-grid" id="manim-list"></div>
       </section>
@@ -112,5 +223,6 @@
     </main>
 
     <script type="module" src="/Trigonometry/assets/js/chapter-limites-continuite.js"></script>
+    <script type="module" src="/Trigonometry/assets/js/core/chapter-navigation.js"></script>
   </body>
 </html>

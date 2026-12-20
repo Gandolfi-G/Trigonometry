@@ -14,9 +14,21 @@ Chaque notion dispose de deux pages distinctes :
 
 La personnalisation génère une URL avec paramètres (query string) qui pilote réellement l’affichage.
 
+## Exemples personnalisés et maquette
+
+Les chapitres de calcul littéral, équations et inéquations, fonctions polynomiales et limites et continuité disposent d'un éditeur accessible depuis leur page. Les exemples peuvent être enregistrés dans le navigateur ou partagés par leur URL.
+
+La maquette indépendante `maquette-ascension/` explore un parcours d'exercices en montagne. Elle est accessible à l'adresse `/Trigonometry/maquette-ascension/` et ne remplace pas l'accueil principal.
+
 ## Lancer localement
 
-Le projet est statique. Il faut simplement un serveur HTTP local.
+Le projet est statique. Le serveur fourni prend en charge les chemins du site GitHub Pages :
+
+```bash
+node local-server.cjs
+```
+
+Ouvrir `http://127.0.0.1:8001/Trigonometry/`.
 
 Exemples :
 
@@ -158,4 +170,4 @@ Le parseur commun :
 - `v0.2.0` : ajout notable de notion ou fonctionnalité majeure
 - `v0.2.1` : correction mineure
 
-Version actuelle : `v0.2.1`
+Version actuelle : `v0.2.2`
